@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigoberto Lopez Perez - Héroe Nacional</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 1. BOTON VOLVER ARRIBA */
+        .boton-arriba {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #f5e6c8;
+            color: #2c1e18;
+            padding: 12px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.6);
+            transition: 0.3s;
+            z-index: 1000;
+            font-weight: bold;
+            border: 1px solid #d4af37;
+        }
+
+        .boton-arriba:hover {
+            background: #e0c890;
+            transform: translateY(-5px);
+        }
+
+        /* HEADER - Se eliminó la capa opaca (linear-gradient) */
+        header {
+            background-image: url("Rigoberto logo.jpeg");
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: clamp(40px, 8vw, 70px);
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.9);
+        }
+
+        header p {
+            font-size: clamp(18px, 4vw, 28px);
+            margin-top: 15px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.9);
+        }
+
+        /* TITULOS DE SECCIÓN */
+        .titulo-seccion {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 60px;
+            color: #f5e6c8;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+        }
+
+        /* 2. SECCIONES CON DIFUMINADO NOTORIO */
+        .historia, .poesia, .timeline {
+            padding: 100px 20px;
+            background: radial-gradient(circle at center, #6d4c3d 0%, #3a261c 60%, #1a0f0a 100%);
+            position: relative;
+        }
+
+        /* LÍNEAS DORADAS DIFUMINADAS */
+        .historia::before, .poesia::before, .timeline::before, footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, 
+                transparent 0%, 
+                #8b6508 20%, 
+                #ffd700 50%, 
+                #8b6508 80%, 
+                transparent 100%);
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* 3. TARJETAS CON DIFUMINADO BEIGE INTENSO */
+        .card-container {
+            perspective: 1200px;
+        }
+
+        .card, .card-poesia {
+            width: 450px;
+            height: 380px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .card-poesia {
+            width: 320px;
+            height: 380px;
+        }
+
+        .card.flip, .card-poesia.flip {
+            transform: rotateY(180deg);
+        }
+
+        .card-face, .card-poesia-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.5);
+            background: radial-gradient(circle, #fdf5e6 10%, #d4b483 80%, #b8925a 100%);
+            border: 2px solid #d4af37;
+            overflow: auto;
+            color: #2c1e18;
+            line-height: 1.5;
+        }
+
+        .card-back, .card-poesia-back {
+            transform: rotateY(180deg);
+        }
+
+        h2, h3 {
+            margin-bottom: 12px;
+            color: #453128;
+            border-bottom: 1px solid rgba(69, 49, 40, 0.2);
+            padding-bottom: 5px;
+        }
+
+        /* IMAGENES */
+        .imagenes {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .imagenes img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid #453128;
+            filter: sepia(0.2);
+        }
+
+        /* LINEA DE TIEMPO */
+        .timeline-container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 40px 0;
+        }
+
+        .timeline-fecha {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+            width: 180px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .timeline-content {
+            background: radial-gradient(circle, #fdf5e6 0%, #e0c890 100%);
+            color: #2c1e18;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.4);
+            flex: 1;
+            border-left: 6px solid #d4af37;
+        }
+
+        /* 4. FOOTER */
+        footer {
+            background: #0a0a0a;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        footer p {
+            display: inline-block;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            font-size: 20px;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        footer p:hover {
+            transform: scale(1.4) translateY(-10px);
+            color: #ffd700;
+            opacity: 1;
+            text-shadow: 0px 0px 20px rgba(255, 215, 0, 0.8);
+        }
+    </style>
+</head>
+
+<body id="inicio">
+
+    <a href="#inicio" class="boton-arriba">↑</a>
+
+    <header>
+        <h1></h1>
+        <p></p>
+    </header>
+
+    <section class="historia">
+        <h1 class="titulo-seccion">Historia</h1>
+        <div class="cards-container">
+            <div class="card-container">
+                <div class="card" onclick="this.classList.toggle('flip')">
+                    <div class="card-face">
+                        <h2>Biografía</h2>
+                        <p>Rigoberto López Pérez (1929-1956) fue un poeta y músico nicaragüense que se consagró como Héroe Nacional al ejecutar el tiranicidio de Anastasio Somoza García el 21 de septiembre de 1956 en León.</p>
+                        <p style="margin-top:20px; font-style:italic;">(Haz clic para girar)</p>
+                    </div>
+                    <div class="card-face card-back">
+                        <h2>Biografia</h2>
+                        <p>Rigoberto López Pérez (1929-1956) fue un poeta, músico y periodista nicaragüense, reconocido como Héroe Nacional por haber ejecutado el tiranicidio que puso fin a la vida del dictador Anastasio Somoza García. Nacido en León, Rigoberto creció en un ambiente de sensibilidad artística y compromiso social, formándose en un pensamiento profundamente nacionalista inspirado por la gesta de Sandino. Su decisión de entregar la vida por la libertad de su país no fue un impulso, sino un acto largamente meditado durante su exilio en El Salvador, donde se vinculó con movimientos opositores. El 21 de septiembre de 1956, durante una fiesta en la Casa del Obrero en León, Rigoberto logró infiltrarse y disparar contra el dictador, siendo acribillado de inmediato por la guardia somocista. Antes de su acción, dejó una conmovedora carta de despedida a su madre, en la que explicaba que su sacrificio era un "deber que cualquier nicaragüense que ame a su patria debía haber llevado a cabo hace mucho tiempo". Aunque la dictadura continuó a través de los hijos de Somoza, su sacrificio rompió el mito de la invencibilidad del régimen y se convirtió en el faro moral que inspiró la posterior lucha insurreccional en Nicaragua.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-container">
+                <div class="card" onclick="this.classList.toggle('flip')">
+                    <div class="card-face">
+                        <h2>Imágenes de los hechos</h2>
+                        <p>Registro visual de las acciones de Rigoberto López Pérez y momentos históricos relacionados con su gesta.</p>
+                    </div>
+                    <div class="card-face card-back">
+                        <div class="imagenes">
+                            <img src="imagenes/rigoberto-vsc.jpeg" alt="Imagen 1">
+<img src="imagenes/rigoberto-2.jpeg" alt="Imagen 2">
+<img src="imagenes/rigoberto-escribiendo.jpeg" alt="Imagen 3">
+<img src="imagenes/rigoberto-balcon.jpeg" alt="Imagen 4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="poesia">
+        <h1 class="titulo-seccion">Poesía y Pensamiento</h1>
+        <div class="cards-container">
+            
+            <div class="card-poesia" onclick="this.classList.toggle('flip')">
+                <div class="card-poesia-face">
+                    <h3>Carta de despedida</h3>
+                    <p>Su testamento moral. En ella, explica que su acción no es un sacrificio trágico sino un deber con la patria.</p>
+                </div>
+                <div class="card-poesia-face card-poesia-back">
+                    <p style="font-size: 0.9em;">"San Salvador, Septiembre de 1956.
+
+Querida mamá:
+
+Aunque usted nunca lo ha sabido, yo siempre he andado participando en todo lo que se refiere a debelar la dictadura de nuestra patria y como hasta hoy todo ha sido un fracaso, he decidido, aunque mis compañeros no querían aceptarlo, intentar ser yo el que inicie el principio del fin de esa tiranía.
+
+Lo mío no ha sido un sacrificio sino un deber que espero haber cumplido. Si usted toma las cosas como yo las deseo, le digo que me sentiré feliz. Así es que nada de tristeza que el deber que se cumple con la patria es la mayor satisfacción que debe llevarse un hombre de bien...
+
+Su hijo que tanto la quiere,
+
+Rigoberto"</p>
+                </div>
+            </div>
+
+            <div class="card-poesia" onclick="this.classList.toggle('flip')">
+                <div class="card-poesia-face">
+                    <h3>Confesión de un Soldado</h3>
+                    <p>Rigoberto explora la culpa y la redención desde la perspectiva de alguien que sirve a un régimen opresor.</p>
+                </div>
+                <div class="card-poesia-face card-poesia-back">
+                    <p style="font-size: 0.85em;">"No me preguntes, madre, por qué lloro,
+si es que me ves llorar alguna vez...
+Yo soy un soldado que no tiene gloria,
+que no tiene patria, que no tiene fe.
+
+Yo soy el que cuida la celda del preso,
+el que aprieta el nudo de la esclavitud,
+el que vende su alma por un plato de lentejas,
+y el que olvida que es hombre por ser un servil.
+
+Pero hoy he sentido que mi sangre hierve,
+y que en mi pecho late un corazón,
+que ya no quiere ser el instrumento,
+de la injusticia y de la opresión."</p>
+                </div>
+            </div>
+
+            <div class="card-poesia" onclick="this.classList.toggle('flip')">
+                <div class="card-poesia-face">
+                    <h3>Ansiedad</h3>
+                    <p>Este texto refleja su estado emocional previo al atentado. Describe una sed desesperada de justicia.</p>
+                </div>
+                <div class="card-poesia-face card-poesia-back">
+                    <p style="font-size: 0.9em;">"Tengo una ansiedad de luz que me devora,
+una sed de infinito que me quema,
+un deseo de ser la voz que llora,
+y la mano que rompe la cadena.
+
+No quiero ser el río que se pierde
+en el silencio azul de la llanura,
+quiero ser el relámpago que muerde
+la entraña negra de la noche oscura.
+
+¡Ansiedad de justicia, ansiedad de vida!
+de ver a mi pueblo libre y soberano,
+con la frente en alto y el alma encendida,
+estrechando en un abrazo a cada hermano."</p>
+                </div>
+            </div>
+
+            <div class="card-poesia" onclick="this.classList.toggle('flip')">
+                <div class="card-poesia-face">
+                    <h3>Mi canto a Somoza</h3>
+                    <p>Su obra más directa. Confronta al dictador recordándole la sangre derramada de Sandino.</p>
+                </div>
+                <div class="card-poesia-face card-poesia-back">
+                    <p style="font-size: 0.85em;">"Tú, que te crees el dueño de la vida,
+que juegas con el hambre y el dolor,
+que tienes la conciencia ennegrecida,
+por el odio, el crimen y el rencor.
+
+Tú, que has manchado el suelo nicaragüense
+con la sangre bendita de Sandino,
+y que pretendes que el pueblo se convenza
+de que tu voluntad es su destino.
+
+¡No, Somoza! Tu tiempo se termina,
+ya se escucha el fragor de la tormenta,
+y en cada calle, en cada esquina,
+hay un brazo que pide tu derrota y tu cuenta."</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="timeline">
+        <h1 class="titulo-seccion">Línea de Tiempo</h1>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-fecha">1929</div>
+                <div class="timeline-content">
+                    <strong>Nacimiento</strong> - Nace en el barrio El Sagrario, en la ciudad de León. Hijo de Soledad López y Francisco Pérez.
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-fecha">1948</div>
+                <div class="timeline-content">
+                    <strong>Exilio</strong> - Sale hacia El Salvador y Guatemala, donde se une a grupos opositores y profundiza en el pensamiento de Sandino.
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-fecha">1956</div>
+                <div class="timeline-content">
+                    <strong>21 de Septiembre</strong> - Ejecuta el tiranicidio de Somoza García en la Casa del Obrero, León, iniciando "el principio del fin".
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-fecha">Legado</div>
+                <div class="timeline-content">
+                    Reconocido como Héroe Nacional, su gesta sembró la semilla de la libertad para las futuras generaciones de Nicaragua.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Created by Elvin</p>
+    </footer>
+
+</body>
+</html>
